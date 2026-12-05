@@ -1,4 +1,5 @@
 # DIGTA Invite — Prototype v0.3
+> ### Contributed by Mbak AI a.k.a ChatGPT, Managed by Aris Ahmad a.k.a DIGTA founder.
 
 Prototype katalog undangan digital dengan arah **Midnight Navy & Champagne** untuk tampilan desktop.
 
