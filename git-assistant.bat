@@ -13,6 +13,15 @@ REM ============================================================
 for /f %%E in ('echo prompt $E^| cmd') do set "ESC=%%E"
 if not defined ESC set "ESC="
 
+:start
+REM Reset data so each new run starts cleanly.
+set "REMOTE_FOUND="
+set "REMOTE_URL="
+set "REPO_ROOT="
+set "TARGET_LABEL="
+set "TARGET_PATH="
+set "COMMIT_MESSAGE="
+
 call :header
 
 REM ------------------------------------------------------------
@@ -80,9 +89,6 @@ REM ------------------------------------------------------------
 REM TAHAP 2: PILIH CAKUPAN UPDATE
 REM ------------------------------------------------------------
 :scope_menu
-set "TARGET_LABEL="
-set "TARGET_PATH="
-set "COMMIT_MESSAGE="
 echo %ESC%[96mPILIH CAKUPAN UPDATE%ESC%[0m
 echo.
 echo   [1] Seluruh repository
@@ -218,20 +224,14 @@ echo.
 git diff-tree --root --no-commit-id --name-status -r HEAD
 echo.
 call :line
-echo Tekan sembarang tombol untuk kembali ke menu lebih awal.
-<nul set /p "=Kembali ke menu dalam ("
-<nul set /p "=%ESC%[s"
-set /a "SECONDS_LEFT=60"
-
-:countdown
-set "SECONDS_TEXT=0%SECONDS_LEFT%"
-set "SECONDS_TEXT=%SECONDS_TEXT:~-2%"
-<nul set /p "=%ESC%[u%ESC%[5;92m%SECONDS_TEXT%%ESC%[0m) detik.   "
-timeout /t 1 >nul
-if errorlevel 1 goto :scope_menu
-set /a "SECONDS_LEFT-=1"
-if %SECONDS_LEFT% LEQ 0 goto :scope_menu
-goto :countdown
+echo.
+call :line
+echo   [1] Git lagi
+echo   [0] Keluar
+echo.
+choice /c 10 /n /m "Pilihan Anda [1/0]: "
+if errorlevel 2 goto :exit
+if errorlevel 1 goto :start
 
 :cancel
 echo.
