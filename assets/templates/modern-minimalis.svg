@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+<rect width="600" height="900" fill="#f2eee8"/><rect x="26" y="26" width="548" height="848" fill="none" stroke="#b59a83" stroke-width="1.5"/>
+<path d="M300 100 C180 180 180 280 300 340 C420 280 420 180 300 100Z" fill="none" stroke="#b59a83" stroke-width="2" opacity=".75"/>
+<circle cx="300" cy="220" r="78" fill="none" stroke="#b59a83" stroke-width="1" opacity=".6"/>
+<text x="300" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" letter-spacing="7" fill="#433b3a">THE WEDDING</text>
+<path d="M180 455 H420" stroke="#b59a83" stroke-width="1"/>
+<text x="300" y="535" text-anchor="middle" font-family="Georgia,serif" font-size="49" fill="#433b3a">Alya</text>
+<text x="300" y="590" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-style="italic" fill="#b59a83">&amp;</text>
+<text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="49" fill="#433b3a">Raka</text>
+<text x="300" y="730" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" letter-spacing="2" fill="#433b3a" opacity=".8">A celebration of love</text>
+<text x="300" y="810" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="4" fill="#b59a83">DIGTA INVITE · DEMO ARTWORK</text>
+</svg>
