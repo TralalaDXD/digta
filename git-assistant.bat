@@ -80,6 +80,9 @@ REM ------------------------------------------------------------
 REM TAHAP 2: PILIH CAKUPAN UPDATE
 REM ------------------------------------------------------------
 :scope_menu
+set "TARGET_LABEL="
+set "TARGET_PATH="
+set "COMMIT_MESSAGE="
 echo %ESC%[96mPILIH CAKUPAN UPDATE%ESC%[0m
 echo.
 echo   [1] Seluruh repository
@@ -215,16 +218,19 @@ echo.
 git diff-tree --root --no-commit-id --name-status -r HEAD
 echo.
 call :line
-echo Penutupan otomatis dalam 60 detik.
-echo Tekan sembarang tombol untuk menutup CMD lebih awal.
+echo Tekan sembarang tombol untuk kembali ke menu lebih awal.
+<nul set /p "=Kembali ke menu dalam ("
+<nul set /p "=%ESC%[s"
 set /a "SECONDS_LEFT=60"
 
 :countdown
-<nul set /p "=[%SECONDS_LEFT%] detik tersisa... "
+set "SECONDS_TEXT=0%SECONDS_LEFT%"
+set "SECONDS_TEXT=%SECONDS_TEXT:~-2%"
+<nul set /p "=%ESC%[u%ESC%[5;92m%SECONDS_TEXT%%ESC%[0m) detik.   "
 timeout /t 1 >nul
-if errorlevel 1 goto :exit
+if errorlevel 1 goto :scope_menu
 set /a "SECONDS_LEFT-=1"
-if %SECONDS_LEFT% LEQ 0 goto :exit
+if %SECONDS_LEFT% LEQ 0 goto :scope_menu
 goto :countdown
 
 :cancel
