@@ -158,7 +158,7 @@ if errorlevel 1 (
 git diff --cached --quiet
 if not errorlevel 1 (
     call :warn "Tidak ada perubahan untuk di-commit pada cakupan yang dipilih."
-    goto :exit
+    goto :again_menu
 )
 
 REM ------------------------------------------------------------
@@ -224,8 +224,10 @@ echo.
 git diff-tree --root --no-commit-id --name-status -r HEAD
 echo.
 call :line
+goto :again_menu
+
+:again_menu
 echo.
-call :line
 echo   [1] Git lagi
 echo   [0] Keluar
 echo.
